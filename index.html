@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pure C Programming Test Prep — Basic, DSA & Company</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">C</div>
+        <div>
+          <h1>C Test Prep</h1>
+          <p>Zero Built-ins (&lt;stdio.h&gt; only)</p>
+        </div>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-btn active" data-view="dashboard">
+          <span>📊</span> Dashboard &amp; 5-Day Plan
+        </button>
+        <button class="nav-btn" data-view="problems">
+          <span>📚</span> All Problems <span class="pill" id="totalCountPill">0</span>
+        </button>
+        <button class="nav-btn" data-view="patterns">
+          <span>✨</span> Pattern Studio
+        </button>
+        <button class="nav-btn" data-view="toolkit">
+          <span>🛠️</span> Zero-Builtin C Toolkit
+        </button>
+        <button class="nav-btn" data-view="mocks">
+          <span>⏱️</span> Timed Mock Tests
+        </button>
+      </nav>
+
+      <div class="sidebar-progress">
+        <div class="progress-header">
+          <span>Overall Mastery</span>
+          <strong id="overallPct">0%</strong>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="overallFill" style="width: 0%"></div>
+        </div>
+        <div class="progress-sub" id="overallSub">0 / 0 solved</div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn-ghost btn-sm" id="resetProgressBtn">Reset Progress</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div>
+          <h2 id="viewTitle">Dashboard &amp; 5-Day Study Plan</h2>
+          <p class="subtitle" id="viewSubtitle">Pure C preparation across Basic (59), DSA (37), and Company Asked (69) problems.</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="tag tag-accent">Pure C99/C11</span>
+          <span class="tag tag-warn">No &lt;string.h&gt; / &lt;math.h&gt; / qsort</span>
+        </div>
+      </header>
+
+      <!-- VIEW 1: Dashboard -->
+      <section id="view-dashboard" class="view active">
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>5-Day Structured Roadmap</h3>
+            <span class="muted">Click any day to jump straight to its problems</span>
+          </div>
+          <div class="roadmap-grid" id="roadmapGrid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Deduplicated Overlaps Across PDFs</h3>
+            <span class="muted">Solve once, master across multiple sheets</span>
+          </div>
+          <div class="overlap-list" id="overlapList"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: Problems Explorer -->
+      <section id="view-problems" class="view">
+        <div class="filters-bar card">
+          <input type="text" id="searchInput" class="search-input" placeholder="Search by number, title, topic, or keyword (e.g. 'knapsack', 'cycle', 'atoi')..." />
+          <select id="sourceFilter" class="select-input">
+            <option value="all">All Sheets</option>
+            <option value="Basic">Basic Programs (59)</option>
+            <option value="DSA">DSA Problems (37)</option>
+            <option value="Company">Company Asked (69)</option>
+          </select>
+          <select id="categoryFilter" class="select-input">
+            <option value="all">All Categories</option>
+          </select>
+          <select id="dayFilter" class="select-input">
+            <option value="all">All Days</option>
+            <option value="1">Day 1</option>
+            <option value="2">Day 2</option>
+            <option value="3">Day 3</option>
+            <option value="4">Day 4</option>
+            <option value="5">Day 5</option>
+          </select>
+          <select id="statusFilter" class="select-input">
+            <option value="all">All Status</option>
+            <option value="todo">To Do</option>
+            <option value="solved">Solved</option>
+            <option value="review">Needs Review</option>
+          </select>
+        </div>
+
+        <div class="problems-layout">
+          <div class="problems-list" id="problemsList"></div>
+          <div class="problem-detail card" id="problemDetail">
+            <div class="empty-state">
+              <h3>Select a problem</h3>
+              <p>Click any problem on the left to view its statement, sample I/O, pure C approach, and zero-builtin solution code.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: Interactive Pattern Studio -->
+      <section id="view-patterns" class="view">
+        <div class="pattern-controls card">
+          <div class="control-group">
+            <label for="patternSelect">Pattern Problem</label>
+            <select id="patternSelect" class="select-input">
+              <option value="b24">Basic #24 — Number Triangle</option>
+              <option value="b25">Basic #25 — Inverted Star Pyramid</option>
+              <option value="b26">Basic #26 — Hollow Pyramid Gap</option>
+              <option value="b27">Basic #27 — Concentric Number Square</option>
+              <option value="b28">Basic #28 — Odd Number Star Symmetric</option>
+              <option value="b29">Basic #29 — Box with X Inside</option>
+              <option value="c16">Company #16 — Butterfly Pattern</option>
+              <option value="c32">Company #32 — Pyramid Star Pattern</option>
+              <option value="c38">Company #38 — Swastika Pattern (Odd N)</option>
+              <option value="c39">Company #39 — Pascal's Triangle</option>
+              <option value="c63">Company #63 — Concentric Alphabet Square</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="patternSize">Size N = <strong id="patternSizeVal">5</strong></label>
+            <input type="range" id="patternSize" min="3" max="9" value="5" />
+          </div>
+        </div>
+
+        <div class="pattern-split">
+          <div class="card">
+            <div class="card-header">
+              <h3>Live Output Preview</h3>
+              <span class="tag tag-accent" id="patternDims">N = 5</span>
+            </div>
+            <pre class="pattern-output" id="patternOutput"></pre>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Pure C Implementation</h3>
+              <button class="btn-secondary btn-sm" id="copyPatternCode">Copy C Code</button>
+            </div>
+            <pre class="code-block"><code id="patternCode"></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: Zero-Builtin C Toolkit -->
+      <section id="view-toolkit" class="view">
+        <div class="toolkit-grid" id="toolkitGrid"></div>
+      </section>
+
+      <!-- VIEW 5: Timed Mock Tests -->
+      <section id="view-mocks" class="view">
+        <div class="mock-header card">
+          <div class="mock-tabs">
+            <button class="btn-primary mock-switch active" data-mock="0">Mock Test 1 (60 min)</button>
+            <button class="btn-secondary mock-switch" data-mock="1">Mock Test 2 (90 min)</button>
+          </div>
+          <div class="timer-box">
+            <span class="timer-display" id="timerDisplay">60:00</span>
+            <button class="btn-primary btn-sm" id="timerStartBtn">Start</button>
+            <button class="btn-secondary btn-sm" id="timerPauseBtn">Pause</button>
+            <button class="btn-ghost btn-sm" id="timerResetBtn">Reset</button>
+          </div>
+        </div>
+
+        <div class="mock-body">
+          <div class="mock-questions" id="mockQuestions"></div>
+          <div class="card mock-scratchpad">
+            <div class="card-header">
+              <h3>Pure C Scratchpad (Auto-saved)</h3>
+              <button class="btn-ghost btn-sm" id="clearScratchpadBtn">Clear</button>
+            </div>
+            <textarea id="scratchpadArea" spellcheck="false" placeholder="#include <stdio.h>&#10;&#10;int main() {&#10;    // Draft your pure C solution here...&#10;    return 0;&#10;}"></textarea>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast">Copied!</div>
+
+  <script src="data_basic.js"></script>
+  <script src="data_dsa.js"></script>
+  <script src="data_company.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
